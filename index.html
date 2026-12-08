@@ -373,6 +373,23 @@ img{display:block;max-width:100%;height:auto}
 .cs-exp b{display:block;font:500 clamp(16px,calc(var(--u) * 36),36px)/1.2 var(--ui);letter-spacing:-.02em;color:var(--acc)}
 .cs-exp span{display:block;margin-top:4px;font:400 clamp(13px,calc(var(--u) * 24),24px)/1.3 var(--ui);color:var(--muted)}
 .pack{background:#f4f3f8}
+.cs .row.tight:has(.brd){margin-top:clamp(24px,calc(var(--u) * 56),56px)}
+.brd{position:relative;display:block;width:min(100%,calc((100svh - var(--hh) - 120px) * 1.4134));padding:0;border-radius:clamp(12px,calc(var(--u) * 32),32px);overflow:hidden;background:var(--peek);cursor:zoom-in;box-shadow:0 0 0 1px var(--hair)}
+.brd img{width:100%;transition:transform 1s var(--ease)}
+.brd-hint{position:absolute;right:clamp(10px,calc(var(--u) * 28),28px);bottom:clamp(10px,calc(var(--u) * 28),28px);display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:99px;background:rgb(255 255 255/.92);color:var(--ink);font:500 13px/20px var(--ui);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 16px -6px rgb(0 0 0/.3);transition:transform .3s var(--ease)}
+.brd-hint svg{width:14px;height:14px}
+@media (hover:hover) and (pointer:fine){.brd:hover img{transform:scale(1.012)}.brd:hover .brd-hint{transform:translateY(-2px)}}
+.brd:active img{transform:scale(.995)}
+.lb{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:rgb(12 12 12/.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  opacity:0;visibility:hidden;cursor:zoom-out;transition:opacity .3s var(--ease),visibility 0s .3s}
+.lb.on{opacity:1;visibility:visible;transition:opacity .3s var(--ease)}
+.lb img{max-width:min(96vw,1800px);max-height:calc(100dvh - 96px);width:auto;height:auto;border-radius:12px;box-shadow:0 30px 80px -20px rgb(0 0 0/.6);cursor:default;transform:scale(.96);opacity:0;transition:transform .45s var(--push),opacity .3s var(--ease)}
+.lb.on img{transform:none;opacity:1}
+.lb-x{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;width:40px;height:40px;border-radius:99px;display:grid;place-items:center;background:rgb(255 255 255/.14);color:#fff;transition:background-color .2s var(--ease)}
+.lb-x svg{width:18px;height:18px}
+@media (hover:hover){.lb-x:hover{background:rgb(255 255 255/.24)}}
+html.lb-open,html.lb-open body{overflow:hidden}
 .cs .para{text-align:left;hyphens:manual}
 .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,calc(var(--u) * 32),32px)}
 .photos .wide{grid-column:1/-1}
@@ -391,6 +408,7 @@ img{display:block;max-width:100%;height:auto}
     <div class="slide hero" data-hero><p class="word">Cilicant</p></div>
     <h1 class="ttl in" style="--i:2">A Pill’s Hidden World</h1>
     <p class="lede in" style="--i:3">An immersive experience that made the invisible impossible to ignore.</p>
+    <div class="row tight"><button type="button" class="brd rv" data-zoom="assets/board-pill.webp" aria-label="Open the full A Pill’s Hidden World board"><img src="assets/board-pill.webp" width="2400" height="1698" alt="The full A Pill’s Hidden World presentation board" loading="lazy" decoding="async"><span class="brd-hint" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>View full board</span></button></div>
 
     <div class="row"><figure class="rv cs-fig"><img src="assets/pill-bottle.webp" width="1639" height="500" alt="The booth design: a giant pill bottle laid on its side, split into three rooms for moisture, oxygen and odour" loading="lazy" decoding="async"></figure>
       <ul class="cs-exp rv"><li><b>Moisture</b><span>Humidifiers</span></li><li><b>Oxygen</b><span>Fans</span></li><li><b>Odour</b><span>Smell</span></li></ul>
@@ -420,6 +438,7 @@ img{display:block;max-width:100%;height:auto}
     <div class="slide hero" data-hero><p class="word">Davsorb</p></div>
     <h1 class="ttl in" style="--i:2">Who Said Dry Had to Be Dull?</h1>
     <p class="lede in" style="--i:3">Giving a boring wardrobe essential a personality worth showing off.</p>
+    <div class="row tight"><button type="button" class="brd rv" data-zoom="assets/board-davsorb.webp" aria-label="Open the full Who Said Dry Had to Be Dull? board"><img src="assets/board-davsorb.webp" width="2400" height="1698" alt="The full Who Said Dry Had to Be Dull? presentation board" loading="lazy" decoding="async"><span class="brd-hint" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>View full board</span></button></div>
 
     <div class="row cs-g c3 figs">
       <figure class="rv cs-fig pack"><img src="assets/dav-rose.webp" width="651" height="617" alt="Rose: a pink pouch and hanger, Fallen hard for keeping you dry" loading="lazy" decoding="async"></figure>
@@ -443,6 +462,7 @@ img{display:block;max-width:100%;height:auto}
     <div class="slide hero" data-hero><p class="word">Simpolo</p></div>
     <h1 class="ttl in" style="--i:2">Hope Homes</h1>
     <p class="lede in" style="--i:3">Giving discarded tiles a new purpose. Giving birds a place to belong.</p>
+    <div class="row tight"><button type="button" class="brd rv" data-zoom="assets/board-hope.webp" aria-label="Open the full Hope Homes board"><img src="assets/board-hope.webp" width="2400" height="1698" alt="The full Hope Homes presentation board" loading="lazy" decoding="async"><span class="brd-hint" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>View full board</span></button></div>
 
     <div class="row cs-split flip">
       <div class="sticky"><figure class="rv cs-fig hope"><img src="assets/hope-homes.webp" width="1600" height="1804" alt="Bird homes shaped like the letters H, O, P and E, made from tile fragments, hanging from a bare branch" loading="lazy" decoding="async"></figure></div>
@@ -469,6 +489,7 @@ img{display:block;max-width:100%;height:auto}
     <div class="slide hero" data-hero><p class="word">SuPoshan</p></div>
     <h1 class="ttl in" style="--i:2">Nourishing Destinies</h1>
     <p class="lede in" style="--i:3">Every lifeline tells a story. Every little life deserves a longer, healthier one.</p>
+    <div class="row tight"><button type="button" class="brd rv" data-zoom="assets/board-suposhan.webp" aria-label="Open the full Nourishing Destinies board"><img src="assets/board-suposhan.webp" width="2400" height="1698" alt="The full Nourishing Destinies presentation board" loading="lazy" decoding="async"><span class="brd-hint" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>View full board</span></button></div>
 
     <div class="row cs-split">
       <div class="sticky"><figure class="rv cs-fig"><img src="assets/supo-print.webp" width="1133" height="1722" alt="Front-page Times of India ad: a child’s open palm on yellow, its lifeline reading A fragile destiny is nourished by your choice, beside a measuring tape that runs from red to green" loading="lazy" decoding="async"></figure></div>
@@ -533,6 +554,7 @@ img{display:block;max-width:100%;height:auto}
     <div class="slide hero" data-hero><p class="word">UNICEF</p></div>
     <h1 class="ttl in" style="--i:2">Children of UNICEF</h1>
     <p class="lede in" style="--i:3">Cannes Lions, The Brief #4. Longlisted in the top 18, with Team OverDose.</p>
+    <div class="row tight"><button type="button" class="brd rv" data-zoom="assets/board-unicef.webp" aria-label="Open the full Children of UNICEF board"><img src="assets/board-unicef.webp" width="2400" height="1698" alt="The full Children of UNICEF presentation board" loading="lazy" decoding="async"><span class="brd-hint" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>View full board</span></button></div>
     <div class="row cs-split">
       <div class="sticky"><figure class="rv cs-fig"><img src="assets/aw-unicef-stage.webp" width="921" height="875" alt="A band seen from behind on an open-air festival stage, with the Children of UNICEF wordmark" loading="lazy" decoding="async"></figure></div>
       <div class="stack rv">
@@ -560,6 +582,7 @@ img{display:block;max-width:100%;height:auto}
     <h1 class="ttl in" style="--i:2">Pack that Dissolves</h1>
     <p class="lede in" style="--i:3">Kyoorius Young Blood Awards 2024. Made The First List.</p>
     <a class="entry in" style="--i:4" href="https://kyooriusyoungblood.awardsengine.com/?action=ows:entries.details&amp;e=166588&amp;project_year=2024" target="_blank" rel="noopener">View the entry <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg><span class="vh">(opens in a new tab)</span></a>
+    <div class="row tight"><button type="button" class="brd rv" data-zoom="assets/board-moxie.webp" aria-label="Open the full Pack that Dissolves board"><img src="assets/board-moxie.webp" width="2400" height="1698" alt="The full Pack that Dissolves presentation board" loading="lazy" decoding="async"><span class="brd-hint" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>View full board</span></button></div>
     <div class="row cs-g c2 figs">
       <figure class="rv cs-fig tall lime"><img src="assets/aw-moxie-idea.webp" width="432" height="864" alt="The Moxie sampler pack: a lilac sleeve reading Your hair’s hero pack. Dissolves problems, not your dreams, with a shampoo mini tube inside" loading="lazy" decoding="async"></figure>
       <figure class="rv cs-fig tall" style="transition-delay:.08s"><img src="assets/aw-moxie-hand.webp" width="396" height="597" alt="The printed prototype held in hand" loading="lazy" decoding="async"></figure>
@@ -637,6 +660,7 @@ img{display:block;max-width:100%;height:auto}
 @keyframes vt-out{to{opacity:0}}
 @keyframes vt-in{from{opacity:0;transform:translateY(8px)}}
 </style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Full board"><img alt=""><button type="button" class="lb-x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -726,9 +750,9 @@ const TH = {
 };
 const addThumbs = () => $$('.slide:not(.hero)').forEach(sl => {
   if (sl.querySelector('.th')) return;
-  const slug = sl.dataset.cover || (sl.closest('[data-go]') || {}).dataset?.go, t = TH[slug]; if (!t) return;
+  const slug = sl.classList.contains('hero') ? sl.closest('.view').dataset.view : (sl.dataset.cover || (sl.closest('[data-go]') || {}).dataset?.go), t = TH[slug]; if (!t) return;
   const ar = t[1] / t[2], w = Math.min(58, 34 * ar);   // at most 58% wide, 34% of the width tall, so it clears the brand name
-  sl.insertAdjacentHTML('afterbegin', `<figure class="th" aria-hidden="true" style="width:${w.toFixed(2)}cqw;aspect-ratio:${t[1]} / ${t[2]}"><img src="assets/${t[0]}.webp" alt="" loading="lazy" decoding="async"${t[3] ? ` style="object-position:${t[3]}"` : ''}></figure>`);
+  sl.insertAdjacentHTML('afterbegin', `<figure class="th" aria-hidden="true" style="--w:${w.toFixed(2)}cqw;--r:${ar.toFixed(4)};width:${w.toFixed(2)}cqw;aspect-ratio:${t[1]} / ${t[2]}"><img src="assets/${t[0]}.webp" alt="" loading="lazy" decoding="async"${t[3] ? ` style="object-position:${t[3]}"` : ''}></figure>`);
 });
 
 /* ---------- build: phone cards, deck, pattern tiles, plates ---------- */
@@ -749,6 +773,15 @@ $('#plates').innerHTML = PLATES.map(([n, side]) => `<div class="plate" role="lis
 $$('.tile').forEach(t => t.addEventListener('click', () => { const on = !t.classList.contains('on'); $$('.tile.on').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }); if (on) { t.classList.add('on'); t.setAttribute('aria-pressed', 'true'); } SND.play('select'); }));
 
 addThumbs();
+
+/* ---------- full board overlay: click outside the image (or Esc) to close ---------- */
+const lb = $('#lb'), lbImg = $('img', lb); let lbFrom = null;
+const lbOpen = btn => { lbFrom = btn; const im = btn.querySelector('img'); lbImg.src = btn.dataset.zoom; lbImg.alt = im.alt; lb.classList.add('on'); root.classList.add('lb-open'); SND.play('pop'); setTimeout(() => $('.lb-x', lb).focus({ preventScroll: true }), 60); };
+const lbClose = () => { if (!lb.classList.contains('on')) return; lb.classList.remove('on'); root.classList.remove('lb-open'); SND.play('toss'); if (lbFrom) lbFrom.focus({ preventScroll: true }); };
+$$('[data-zoom]').forEach(b => b.addEventListener('click', () => lbOpen(b)));
+lb.addEventListener('click', e => { if (e.target !== lbImg) lbClose(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') lbClose(); });
+addEventListener('hashchange', lbClose);
 
 /* ---------- deck ---------- */
 let active = 0; const dks = $$('.dk');
